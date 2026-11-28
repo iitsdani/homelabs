@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=https://frigate.home.cianfr.one/api/config/schema.json
+version: 0.18-0
+
+mqtt:
+  host: "mosquitto.home-automation.svc.cluster.local"
+  port: 1883
+
+ffmpeg:
+  hwaccel_args: preset-intel-qsv-h264
+
+detect:
+  enabled: true
+
+objects:
+  track:
+    - person
+    - cat
+
+record:
+  enabled: true
+  continuous:
+    days: 1
+  motion:
+    days: 1
+
+detectors:
+  ov_0:
+    type: openvino
+    device: GPU
+
+model:
+  width: 300
+  height: 300
+  input_tensor: nhwc
+  input_pixel_format: bgr
+  path: /openvino-model/ssdlite_mobilenet_v2.xml
+  labelmap_path: /openvino-model/coco_91cl_bkgr.txt
+
+go2rtc:
+  streams:
+    e1-zoom-01:
+      - "ffmpeg:http://{FRIGATE_E1_ZOOM_01_HOST}/flv?port=1935&app=bcs&stream=channel0_main.bcs&user={FRIGATE_E1_ZOOM_01_RTSP_USERNAME}&password={FRIGATE_E1_ZOOM_01_RTSP_PASSWORD}#video=copy#audio=copy"
+      - "ffmpeg:e1-zoom-01#audio=opus"
+    e1-zoom-01-sub:
+      - "ffmpeg:http://{FRIGATE_E1_ZOOM_01_HOST}/flv?port=1935&app=bcs&stream=channel0_ext.bcs&user={FRIGATE_E1_ZOOM_01_RTSP_USERNAME}&password={FRIGATE_E1_ZOOM_01_RTSP_PASSWORD}#video=copy#audio=copy"
+      - "ffmpeg:e1-zoom-01-sub#audio=opus"
+    e1-zoom-02:
+      - "ffmpeg:http://{FRIGATE_E1_ZOOM_02_HOST}/flv?port=1935&app=bcs&stream=channel0_main.bcs&user={FRIGATE_E1_ZOOM_02_RTSP_USERNAME}&password={FRIGATE_E1_ZOOM_02_RTSP_PASSWORD}#video=copy#audio=copy"
+      - "ffmpeg:e1-zoom-02#audio=opus"
+    e1-zoom-02-sub:
+      - "ffmpeg:http://{FRIGATE_E1_ZOOM_02_HOST}/flv?port=1935&app=bcs&stream=channel0_ext.bcs&user={FRIGATE_E1_ZOOM_02_RTSP_USERNAME}&password={FRIGATE_E1_ZOOM_02_RTSP_PASSWORD}#video=copy#audio=copy"
+      - "ffmpeg:e1-zoom-02-sub#audio=opus"
+
+cameras:
+  e1-zoom-01:
+    live:
+      streams:
+        e1-zoom-01-sub: e1-zoom-01-sub
+    ffmpeg:
+      output_args:
+        record: preset-record-generic-audio-copy
+      inputs:
+        - path: rtsp://127.0.0.1:8554/e1-zoom-01?video&audio
+          input_args: preset-rtsp-restream
+          roles:
+            - record
+        - path: rtsp://127.0.0.1:8554/e1-zoom-01-sub?video&audio
+          input_args: preset-rtsp-restream
+          roles:
+            - detect
+  e1-zoom-02:
+    live:
+      streams:
+        e1-zoom-02-sub: e1-zoom-02-sub
+    ffmpeg:
+      output_args:
+        record: preset-record-generic-audio-copy
+      inputs:
+        - path: rtsp://127.0.0.1:8554/e1-zoom-02?video&audio
+          input_args: preset-rtsp-restream
+          roles:
+            - record
+        - path: rtsp://127.0.0.1:8554/e1-zoom-02-sub?video&audio
+          input_args: preset-rtsp-restream
+          roles:
+            - detect
