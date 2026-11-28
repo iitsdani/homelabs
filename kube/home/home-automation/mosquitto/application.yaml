@@ -38,11 +38,24 @@ spec:
             strategy: Recreate
             annotations:
               reloader.stakater.com/auto: "true"
-            containers:
-              main:
-                image:
+            initContainers:
+              password-file:
+                image: &mosquitto-image
                   repository: docker.io/library/eclipse-mosquitto
                   tag: 2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
+                command:
+                  - /bin/sh
+                  - -ec
+                  - cp /credentials/users /auth/passwd && mosquitto_passwd -U /auth/passwd
+                securityContext:
+                  allowPrivilegeEscalation: false
+                  capabilities:
+                    drop:
+                      - ALL
+                  readOnlyRootFilesystem: true
+            containers:
+              main:
+                image: *mosquitto-image
                 probes:
                   liveness: &probe
                     enabled: true
@@ -89,6 +102,24 @@ spec:
                     port: mqtt
 
         persistence:
+          credentials:
+            type: secret
+            name: mosquitto-users
+            advancedMounts:
+              main:
+                password-file:
+                  - path: /credentials
+                    readOnly: true
+          auth:
+            type: emptyDir
+            medium: Memory
+            advancedMounts:
+              main:
+                password-file:
+                  - path: /auth
+                main:
+                  - path: /auth
+                    readOnly: true
           config:
             enabled: true
             type: configMap
