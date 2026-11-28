@@ -4,6 +4,8 @@ version: 0.18-0
 mqtt:
   host: "mosquitto.home-automation.svc.cluster.local"
   port: 1883
+  user: frigate
+  password: "{FRIGATE_MQTT_PASSWORD}"
 
 ffmpeg:
   hwaccel_args: preset-intel-qsv-h264
