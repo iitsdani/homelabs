@@ -26,6 +26,7 @@ spec:
         sources:
           - ingress
           - gateway-httproute
+          - gateway-tcproute
         extraArgs:
           gateway-label-filter: external-dns.cianfr.one/enabled=true
         env:

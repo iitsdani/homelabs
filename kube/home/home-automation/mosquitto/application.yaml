@@ -92,6 +92,8 @@ spec:
           main:
             enabled: true
             kind: TCPRoute
+            annotations:
+              external-dns.alpha.kubernetes.io/hostname: mqtt.home.cianfr.one
             parentRefs:
               - name: internal-gw
                 namespace: networking
