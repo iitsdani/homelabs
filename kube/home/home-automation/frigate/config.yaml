@@ -28,6 +28,12 @@ record:
     days: 1
   motion:
     days: 1
+  alerts:
+    retain:
+      days: 2
+  detections:
+    retain:
+      days: 2
 
 detectors:
   ov_0:
