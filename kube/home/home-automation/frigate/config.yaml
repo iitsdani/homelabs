@@ -11,6 +11,10 @@ ffmpeg:
 detect:
   enabled: true
 
+face_recognition:
+  enabled: true
+  model_size: small
+
 objects:
   track:
     - person
