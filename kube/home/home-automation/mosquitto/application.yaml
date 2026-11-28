@@ -46,7 +46,7 @@ spec:
                 command:
                   - /bin/sh
                   - -ec
-                  - cp /credentials/users /auth/passwd && mosquitto_passwd -U /auth/passwd
+                  - umask 077 && cp /credentials/users /auth/passwd && chmod 600 /auth/passwd && mosquitto_passwd -U /auth/passwd
                 securityContext:
                   allowPrivilegeEscalation: false
                   capabilities:
@@ -117,6 +117,7 @@ spec:
               main:
                 password-file:
                   - path: /auth
+                  - path: /tmp
                 main:
                   - path: /auth
                     readOnly: true
