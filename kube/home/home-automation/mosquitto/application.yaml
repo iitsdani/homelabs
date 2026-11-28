@@ -75,6 +75,19 @@ spec:
               ws:
                 port: 1882
 
+        route:
+          main:
+            enabled: true
+            kind: TCPRoute
+            parentRefs:
+              - name: internal-gw
+                namespace: networking
+                sectionName: mqtt
+            rules:
+              - backendRefs:
+                  - identifier: main
+                    port: mqtt
+
         persistence:
           config:
             enabled: true
