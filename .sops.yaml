@@ -73,7 +73,32 @@ creation_rules:
           - *ar3s3ru
         age:
           - *argocd
+  # FIXME(iitsdani): this one is old and should be removed.
   - path_regex: "networking/.*/secrets.yaml"
+    key_groups:
+      - pgp:
+          - *ar3s3ru
+        age:
+          - *github-actions
+  - path_regex: "networking/.*/secrets\\.enc\\.yaml$"
+    key_groups:
+      - pgp:
+          - *ar3s3ru
+        age:
+          - *github-actions
+  - path_regex: "networking/.*.enc.yaml"
+    key_groups:
+      - pgp:
+          - *ar3s3ru
+        age:
+          - *github-actions
+  - path_regex: "tofu-secrets\\.enc\\.yaml$"
+    key_groups:
+      - pgp:
+          - *ar3s3ru
+        age:
+          - *github-actions
+  - path_regex: "networking/tailscale/policy\\.enc\\.yaml$"
     key_groups:
       - pgp:
           - *ar3s3ru
