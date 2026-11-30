@@ -98,6 +98,8 @@ creation_rules:
           - *ar3s3ru
         age:
           - *github-actions
+  - path_regex: "^proxmox/secrets\\.enc\\.yaml$"
+    pgp: *ar3s3ru
   - path_regex: "networking/tailscale/policy\\.enc\\.yaml$"
     key_groups:
       - pgp:
