@@ -72,6 +72,7 @@ cameras:
     live:
       streams:
         e1-zoom-01-sub: e1-zoom-01-sub
+        Two-way Talk: e1-zoom-01_twoway
     onvif:
       host: "{FRIGATE_E1_ZOOM_01_HOST}"
       port: 8000
@@ -93,6 +94,7 @@ cameras:
     live:
       streams:
         e1-zoom-02-sub: e1-zoom-02-sub
+        Two-way Talk: e1-zoom-02_twoway
     onvif:
       host: "{FRIGATE_E1_ZOOM_02_HOST}"
       port: 8000
