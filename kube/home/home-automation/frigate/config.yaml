@@ -17,6 +17,13 @@ face_recognition:
   enabled: true
   model_size: small
 
+classification:
+  custom:
+    Cats:
+      object_config:
+        objects:
+          - cat
+
 objects:
   track:
     - person
