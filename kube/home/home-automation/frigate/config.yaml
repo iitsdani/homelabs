@@ -75,6 +75,11 @@ cameras:
     live:
       streams:
         e1-zoom-01-sub: e1-zoom-01-sub
+    objects:
+      filters:
+        cat:
+          min_score: 0.4
+          threshold: 0.6
     onvif:
       host: "{FRIGATE_E1_ZOOM_01_HOST}"
       port: 8000
