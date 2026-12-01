@@ -54,10 +54,8 @@ go2rtc:
       - "ffmpeg:http://{FRIGATE_E1_ZOOM_01_HOST}/flv?port=1935&app=bcs&stream=channel0_main.bcs&user={FRIGATE_E1_ZOOM_01_RTSP_USERNAME}&password={FRIGATE_E1_ZOOM_01_RTSP_PASSWORD}#video=copy#audio=copy"
       - "ffmpeg:e1-zoom-01#audio=opus"
     e1-zoom-01-sub:
-      - "ffmpeg:http://{FRIGATE_E1_ZOOM_01_HOST}/flv?port=1935&app=bcs&stream=channel0_ext.bcs&user={FRIGATE_E1_ZOOM_01_RTSP_USERNAME}&password={FRIGATE_E1_ZOOM_01_RTSP_PASSWORD}#video=copy#audio=copy"
-      - "ffmpeg:e1-zoom-01-sub#audio=opus"
-    e1-zoom-01_twoway:
       - "rtsp://{FRIGATE_E1_ZOOM_01_RTSP_USERNAME}:{FRIGATE_E1_ZOOM_01_RTSP_PASSWORD}@{FRIGATE_E1_ZOOM_01_HOST}:554/Preview_01_sub"
+      - "ffmpeg:e1-zoom-01-sub#audio=opus"
     e1-zoom-02:
       - "ffmpeg:http://{FRIGATE_E1_ZOOM_02_HOST}/flv?port=1935&app=bcs&stream=channel0_main.bcs&user={FRIGATE_E1_ZOOM_02_RTSP_USERNAME}&password={FRIGATE_E1_ZOOM_02_RTSP_PASSWORD}#video=copy#audio=copy"
       - "ffmpeg:e1-zoom-02#audio=opus"
@@ -72,7 +70,6 @@ cameras:
     live:
       streams:
         e1-zoom-01-sub: e1-zoom-01-sub
-        Two-way Talk: e1-zoom-01_twoway
     onvif:
       host: "{FRIGATE_E1_ZOOM_01_HOST}"
       port: 8000
