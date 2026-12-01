@@ -43,7 +43,7 @@ spec:
               main:
                 image:
                   repository: eceasy/cli-proxy-api
-                  tag: v8.1.9@sha256:bc5d5d5657b3d431df9cbc59f42897c443df87a05ea25e290f79a383f2eefd36
+                  tag: v8.1.11@sha256:17eeaa3cd165f5ea7898b5e0b9fefd63a3c6ee4eaa9d6b1b49a3dbf8adfc0c39
                 command:
                   - /CLIProxyAPI/CLIProxyAPI
                 args:
