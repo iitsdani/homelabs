@@ -1,0 +1,128 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: pocket-id
+  namespace: argo-system
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://bjw-s-labs.github.io/helm-charts
+    chart: app-template
+    targetRevision: 5.0.1
+    helm:
+      releaseName: pocket-id
+      valuesObject:
+        defaultPodOptions:
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            fsGroupChangePolicy: OnRootMismatch
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+
+        controllers:
+          main:
+            type: deployment
+            replicas: 1
+            strategy: Recreate
+            annotations:
+              reloader.stakater.com/auto: "true"
+            containers:
+              main:
+                image:
+                  repository: ghcr.io/pocket-id/pocket-id
+                  tag: v2.19.3
+                env:
+                  TZ: Europe/Amsterdam
+                  APP_URL: https://idp.home.cianfr.one
+                  FILE_BACKEND: database
+                  DATABASE_USER:
+                    valueFrom:
+                      secretKeyRef:
+                        name: auth-cnpg-pocket-id
+                        key: username
+                  DATABASE_PASSWORD:
+                    valueFrom:
+                      secretKeyRef:
+                        name: auth-cnpg-pocket-id
+                        key: password
+                  DB_CONNECTION_STRING: postgres://$(DATABASE_USER):$(DATABASE_PASSWORD)@auth-cnpg-cluster-rw.auth.svc.cluster.local:5432/pocketid
+                  ENCRYPTION_KEY:
+                    valueFrom:
+                      secretKeyRef:
+                        name: pocket-id-secrets
+                        key: ENCRYPTION_KEY
+                probes:
+                  liveness:
+                    enabled: true
+                    custom: true
+                    spec:
+                      exec:
+                        command: ["/app/pocket-id", "healthcheck"]
+                      periodSeconds: 30
+                  readiness:
+                    enabled: true
+                    custom: true
+                    spec:
+                      exec:
+                        command: ["/app/pocket-id", "healthcheck"]
+                      periodSeconds: 10
+                  startup:
+                    enabled: true
+                    custom: true
+                    spec:
+                      exec:
+                        command: ["/app/pocket-id", "healthcheck"]
+                      failureThreshold: 30
+                      periodSeconds: 10
+
+        service:
+          main:
+            controller: main
+            ports:
+              http:
+                port: 1411
+
+        route:
+          internal-gw:
+            enabled: true
+            kind: HTTPRoute
+            hostnames: [idp.home.cianfr.one]
+            parentRefs:
+              - name: internal-gw
+                namespace: networking
+                sectionName: https
+            rules:
+              - matches:
+                  - path: { type: PathPrefix, value: / }
+                backendRefs:
+                  - identifier: main
+                    port: http
+
+        persistence:
+          data:
+            type: emptyDir
+            globalMounts:
+              - path: /app/data
+  destination:
+    name: in-cluster
+    namespace: auth
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+      - ServerSideApply=true
+      - ApplyOutOfSyncOnly=true
+      - SkipDryRunOnMissingResource=true

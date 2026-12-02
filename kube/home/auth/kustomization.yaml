@@ -5,3 +5,7 @@ kind: Kustomization
 
 resources:
   - namespace.yaml
+  - auth-cnpg-cluster.yaml
+
+generators:
+  - ksops.yaml

@@ -1,0 +1,12 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: auth-cnpg-pocket-id
+  namespace: auth
+spec:
+  cluster:
+    name: auth-cnpg-cluster
+  name: pocketid
+  owner: pocketid
+  databaseReclaimPolicy: retain

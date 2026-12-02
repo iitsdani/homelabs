@@ -1,0 +1,61 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: auth-cnpg-cluster
+  namespace: auth
+  labels:
+    storage.cianfr.one/longhorn: "true"
+spec:
+  inheritedMetadata:
+    labels:
+      storage.cianfr.one/longhorn: "true"
+
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.6
+
+  storage:
+    size: 5Gi
+    storageClass: longhorn-nvme-3-replicas
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      memory: 2Gi
+
+  enableSuperuserAccess: true
+  superuserSecret:
+    name: auth-cnpg-postgres
+
+  bootstrap:
+    initdb:
+      database: postgres
+      owner: postgres
+      secret:
+        name: auth-cnpg-postgres
+
+  managed:
+    roles:
+      - name: pocketid
+        login: true
+        superuser: false
+        createdb: false
+        createrole: false
+        passwordSecret:
+          name: auth-cnpg-pocket-id
+    services:
+      disabledDefaultServices: ["ro", "r"]
+      additional:
+        - selectorType: rw
+          serviceTemplate:
+            metadata:
+              name: auth-cnpg
+            spec:
+              type: LoadBalancer
+              loadBalancerClass: tailscale
+          updateStrategy: patch
+
+  monitoring:
+    enablePodMonitor: true
