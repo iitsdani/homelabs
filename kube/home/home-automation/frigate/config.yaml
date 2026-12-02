@@ -29,6 +29,10 @@ objects:
     - person
     - cat
 
+review:
+  alerts:
+    enabled: false
+
 record:
   enabled: true
   continuous:
