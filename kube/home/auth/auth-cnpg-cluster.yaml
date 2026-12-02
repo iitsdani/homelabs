@@ -16,7 +16,7 @@ spec:
 
   storage:
     size: 5Gi
-    storageClass: longhorn-nvme-3-replicas
+    storageClass: longhorn-nvme-encrypted-3-replicas
 
   resources:
     requests:
