@@ -54,7 +54,7 @@ model:
   input_tensor: nchw
   input_dtype: float
   input_pixel_format: rgb
-  path: /config/model_cache/yolov9-c-320.onnx
+  path: /config/model_cache/yolov9-s-320.onnx
   labelmap_path: /labelmap/coco-80.txt
 
 go2rtc:
