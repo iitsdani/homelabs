@@ -5,6 +5,7 @@ kind: Kustomization
 
 resources:
   - application.yaml
+  - cnpg-database.yaml
   - lldap-cnpg-cluster.yaml
   - lldap-groups.yaml
 

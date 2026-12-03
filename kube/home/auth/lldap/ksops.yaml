@@ -9,5 +9,6 @@ metadata:
       exec:
         path: ksops
 files:
+  - ./cnpg-credentials.enc.yaml
   - ./lldap-secrets.enc.yaml
   - ./lldap-users.enc.yaml

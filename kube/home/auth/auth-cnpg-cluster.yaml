@@ -38,6 +38,13 @@ spec:
 
   managed:
     roles:
+      - name: lldap
+        login: true
+        superuser: false
+        createdb: false
+        createrole: false
+        passwordSecret:
+          name: auth-cnpg-lldap
       - name: pocketid
         login: true
         superuser: false
