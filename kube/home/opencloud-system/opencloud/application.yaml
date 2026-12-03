@@ -77,7 +77,7 @@ spec:
               DEMO_USERS: "false"
               PROXY_CSP_CONFIG_FILE_LOCATION: &csp /etc/opencloud/csp.yaml
               OC_EXCLUDE_RUN_SERVICES: "idp"
-              OC_OIDC_ISSUER: https://idp.cianfr.one
+              OC_OIDC_ISSUER: https://idp.home.cianfr.one
               OC_OIDC_CLIENT_ID: opencloud
               WEBFINGER_WEB_OIDC_CLIENT_ID: opencloud
               WEBFINGER_WEB_OIDC_CLIENT_SCOPES: openid,profile,email,groups
@@ -93,6 +93,7 @@ spec:
               GRAPH_ASSIGN_DEFAULT_USER_ROLE: "false"
               GRAPH_USERNAME_MATCH: none
               PROXY_OIDC_ACCESS_TOKEN_VERIFY_METHOD: none
+              PROXY_OIDC_REWRITE_WELLKNOWN: "true"
               PROXY_TLS: "false"
               PROXY_AUTOPROVISION_ACCOUNTS: "true"
               PROXY_USER_OIDC_CLAIM: preferred_username
