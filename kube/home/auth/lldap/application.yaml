@@ -36,7 +36,7 @@ spec:
           main:
             type: deployment
             strategy: RollingUpdate
-            replicas: 1
+            replicas: 0
             annotations:
               reloader.stakater.com/auto: "true"
             containers:
@@ -63,33 +63,6 @@ spec:
                     enabled: false
                   startup:
                     enabled: true
-          bootstrap:
-            type: job
-            annotations:
-              reloader.stakater.com/auto: "true"
-              argocd.argoproj.io/hook: PostSync
-              argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
-            containers:
-              main:
-                image:
-                  repository: ghcr.io/lldap/lldap
-                  tag: latest-alpine-rootless@sha256:0b694bb4cf324f2b918c73db13a6518926e5de6a73996c27e0238b1f3d342aae
-                command:
-                  - ./bootstrap.sh
-                env:
-                  LLDAP_URL: http://lldap.auth.svc.cluster.local:17170
-                  DO_CLEANUP: "true"
-                  LLDAP_ADMIN_USERNAME:
-                    valueFrom:
-                      secretKeyRef:
-                        name: lldap-secrets
-                        key: LLDAP_LDAP_USER_DN
-                  LLDAP_ADMIN_PASSWORD:
-                    valueFrom:
-                      secretKeyRef:
-                        name: lldap-secrets
-                        key: LLDAP_LDAP_USER_PASS
-
         service:
           main:
             controller: main
@@ -116,23 +89,6 @@ spec:
                   - identifier: main
                     port: web
 
-        persistence:
-          groups:
-            type: configMap
-            name: lldap-groups
-            advancedMounts:
-              bootstrap:
-                main:
-                  - path: /bootstrap/group-configs
-                    readOnly: true
-          users:
-            type: secret
-            name: lldap-users
-            advancedMounts:
-              bootstrap:
-                main:
-                  - path: /bootstrap/user-configs
-                    readOnly: true
   destination:
     name: in-cluster
     namespace: auth
