@@ -1,5 +1,55 @@
 ---
 apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: opencloud-admin
+  namespace: opencloud-system
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  friendlyName: OpenCloud Admin
+  users:
+    usernames:
+      - danilocianfr@gmail.com
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: opencloud-spaceadmin
+  namespace: opencloud-system
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  friendlyName: OpenCloud Spaceadmin
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: opencloud-member
+  namespace: opencloud-system
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  friendlyName: OpenCloud Member
+  users:
+    usernames:
+      - danilocianfr@gmail.com
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: opencloud-guest
+  namespace: opencloud-system
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  friendlyName: OpenCloud Guest
+---
+apiVersion: pocketid.internal/v1alpha1
 kind: PocketIDOIDCClient
 metadata:
   name: opencloud-web
@@ -21,10 +71,10 @@ spec:
   logoutCallbackUrls:
     - https://drive.cianfr.one/
   allowedUserGroups:
-    - groupName: opencloud-admin
-    - groupName: opencloud-spaceadmin
-    - groupName: opencloud-member
-    - groupName: opencloud-guest
+    - name: opencloud-admin
+    - name: opencloud-spaceadmin
+    - name: opencloud-member
+    - name: opencloud-guest
   secret:
     enabled: false
 ---
@@ -47,10 +97,10 @@ spec:
     - http://127.0.0.1
     - http://localhost
   allowedUserGroups:
-    - groupName: opencloud-admin
-    - groupName: opencloud-spaceadmin
-    - groupName: opencloud-member
-    - groupName: opencloud-guest
+    - name: opencloud-admin
+    - name: opencloud-spaceadmin
+    - name: opencloud-member
+    - name: opencloud-guest
   secret:
     enabled: false
 ---
@@ -72,10 +122,10 @@ spec:
   callbackUrls:
     - oc://ios.opencloud.eu
   allowedUserGroups:
-    - groupName: opencloud-admin
-    - groupName: opencloud-spaceadmin
-    - groupName: opencloud-member
-    - groupName: opencloud-guest
+    - name: opencloud-admin
+    - name: opencloud-spaceadmin
+    - name: opencloud-member
+    - name: opencloud-guest
   secret:
     enabled: false
 ---
@@ -97,9 +147,9 @@ spec:
   callbackUrls:
     - oc://android.opencloud.eu
   allowedUserGroups:
-    - groupName: opencloud-admin
-    - groupName: opencloud-spaceadmin
-    - groupName: opencloud-member
-    - groupName: opencloud-guest
+    - name: opencloud-admin
+    - name: opencloud-spaceadmin
+    - name: opencloud-member
+    - name: opencloud-guest
   secret:
     enabled: false
