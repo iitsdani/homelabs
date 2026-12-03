@@ -1,0 +1,105 @@
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: opencloud-web
+  namespace: opencloud-system
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  name: OpenCloud Web
+  clientID: opencloud
+  isPublic: true
+  pkceEnabled: true
+  accessTokenDurationMinutes: 2880
+  refreshTokenDurationMinutes: 10080
+  callbackUrls:
+    - https://drive.cianfr.one/
+    - https://drive.cianfr.one/oidc-callback.html
+    - https://drive.cianfr.one/oidc-silent-redirect.html
+  logoutCallbackUrls:
+    - https://drive.cianfr.one/
+  allowedUserGroups:
+    - groupName: opencloud-admin
+    - groupName: opencloud-spaceadmin
+    - groupName: opencloud-member
+    - groupName: opencloud-guest
+  secret:
+    enabled: false
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: opencloud-desktop
+  namespace: opencloud-system
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  name: OpenCloud Desktop
+  clientID: OpenCloudDesktop
+  isPublic: true
+  pkceEnabled: true
+  accessTokenDurationMinutes: 2880
+  refreshTokenDurationMinutes: 10080
+  callbackUrls:
+    - http://127.0.0.1
+    - http://localhost
+  allowedUserGroups:
+    - groupName: opencloud-admin
+    - groupName: opencloud-spaceadmin
+    - groupName: opencloud-member
+    - groupName: opencloud-guest
+  secret:
+    enabled: false
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: opencloud-ios
+  namespace: opencloud-system
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  name: OpenCloud iOS
+  clientID: OpenCloudIOS
+  isPublic: true
+  pkceEnabled: true
+  accessTokenDurationMinutes: 2880
+  refreshTokenDurationMinutes: 10080
+  callbackUrls:
+    - oc://ios.opencloud.eu
+  allowedUserGroups:
+    - groupName: opencloud-admin
+    - groupName: opencloud-spaceadmin
+    - groupName: opencloud-member
+    - groupName: opencloud-guest
+  secret:
+    enabled: false
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: opencloud-android
+  namespace: opencloud-system
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  name: OpenCloud Android
+  clientID: OpenCloudAndroid
+  isPublic: true
+  pkceEnabled: true
+  accessTokenDurationMinutes: 2880
+  refreshTokenDurationMinutes: 10080
+  callbackUrls:
+    - oc://android.opencloud.eu
+  allowedUserGroups:
+    - groupName: opencloud-admin
+    - groupName: opencloud-spaceadmin
+    - groupName: opencloud-member
+    - groupName: opencloud-guest
+  secret:
+    enabled: false

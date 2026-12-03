@@ -6,6 +6,7 @@ kind: Kustomization
 resources:
   - application.yaml
   - opencloud-data-v3.yaml
+  - pocket-id.yaml
 
 generators:
   - ksops.yaml
