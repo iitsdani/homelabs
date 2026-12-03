@@ -9,9 +9,6 @@ spec:
     matchLabels:
       pocketid.internal/instance: pocket-id
   friendlyName: OpenCloud Admin
-  users:
-    usernames:
-      - danilocianfr@gmail.com
 ---
 apiVersion: pocketid.internal/v1alpha1
 kind: PocketIDUserGroup
@@ -34,9 +31,6 @@ spec:
     matchLabels:
       pocketid.internal/instance: pocket-id
   friendlyName: OpenCloud Member
-  users:
-    usernames:
-      - danilocianfr@gmail.com
 ---
 apiVersion: pocketid.internal/v1alpha1
 kind: PocketIDUserGroup
