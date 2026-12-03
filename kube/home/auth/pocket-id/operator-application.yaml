@@ -1,0 +1,47 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: pocket-id-operator
+  namespace: argo-system
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: oci://ghcr.io/aclerici38/charts/pocket-id-operator
+    path: .
+    targetRevision: 0.16.3
+    helm:
+      releaseName: pocket-id-operator
+      valuesObject:
+        operator:
+          autoGenerateLogos: false
+          timezone: Europe/Amsterdam
+        instance:
+          enabled: false
+        pocket-id-instance:
+          instance:
+            enabled: true
+            name: pocket-id
+            serviceMonitor:
+              enabled: false
+            spec:
+              external:
+                url: https://idp.home.cianfr.one
+                apiKeySecretRef:
+                  name: pocket-id-operator-api-key
+                  key: token
+  destination:
+    name: in-cluster
+    namespace: auth
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+      - ServerSideApply=true
+      - ApplyOutOfSyncOnly=true
+      - SkipDryRunOnMissingResource=true

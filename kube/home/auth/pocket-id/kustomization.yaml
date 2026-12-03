@@ -4,6 +4,7 @@ kind: Kustomization
 
 resources:
   - application.yaml
+  - operator-application.yaml
   - cnpg-database.yaml
 
 generators:

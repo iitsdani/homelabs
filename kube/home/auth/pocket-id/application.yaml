@@ -63,6 +63,11 @@ spec:
                       secretKeyRef:
                         name: pocket-id-secrets
                         key: ENCRYPTION_KEY
+                  STATIC_API_KEY:
+                    valueFrom:
+                      secretKeyRef:
+                        name: pocket-id-operator-api-key
+                        key: token
                 probes:
                   liveness:
                     enabled: true

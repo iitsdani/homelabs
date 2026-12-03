@@ -11,3 +11,4 @@ metadata:
 files:
   - ./secrets.enc.yaml
   - ./cnpg-credentials.enc.yaml
+  - ./operator-api-key.enc.yaml
