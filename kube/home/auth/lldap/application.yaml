@@ -36,7 +36,7 @@ spec:
           main:
             type: deployment
             strategy: RollingUpdate
-            replicas: 0
+            replicas: 1
             annotations:
               reloader.stakater.com/auto: "true"
             containers:
@@ -48,11 +48,17 @@ spec:
                   TZ: Europe/Amsterdam
                   RUST_LOG: debug
                   LLDAP_LDAP_BASE_DN: dc=ar3s3ru,dc=dev
-                  LLDAP_DATABASE_URL:
+                  DATABASE_USER:
                     valueFrom:
                       secretKeyRef:
-                        name: lldap-cnpg-cluster-app
-                        key: fqdn-uri
+                        name: auth-cnpg-lldap
+                        key: username
+                  DATABASE_PASSWORD:
+                    valueFrom:
+                      secretKeyRef:
+                        name: auth-cnpg-lldap
+                        key: password
+                  LLDAP_DATABASE_URL: postgres://$(DATABASE_USER):$(DATABASE_PASSWORD)@auth-cnpg-cluster-rw.auth.svc.cluster.local:5432/lldap
                 envFrom:
                   - secretRef:
                       name: lldap-secrets
