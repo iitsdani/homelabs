@@ -10,3 +10,4 @@ metadata:
         path: ksops
 files:
   - ./grafana-secrets.enc.yaml
+  - ./pocket-id-credentials.enc.yaml

@@ -17,7 +17,11 @@ spec:
     helm:
       releaseName: grafana
       valuesObject:
-        envFromSecret: grafana-secrets
+        envValueFrom:
+          GF_AUTH_GENERIC_OAUTH_CLIENT_SECRET:
+            secretKeyRef:
+              name: grafana-pocket-id-credentials
+              key: client-secret
 
         ingress:
           enabled: false
@@ -87,19 +91,19 @@ spec:
           auth.generic_oauth:
             enabled: true
             auto_login: false
-            name: Authelia
+            name: Pocket ID
             icon: signin
             client_id: grafana
             scopes: openid profile email groups
             empty_scopes: false
-            auth_url: https://idp.cianfr.one/api/oidc/authorization
-            token_url: https://idp.cianfr.one/api/oidc/token
-            api_url: https://idp.cianfr.one/api/oidc/userinfo
+            auth_url: https://idp.home.cianfr.one/authorize
+            token_url: https://idp.home.cianfr.one/api/oidc/token
+            api_url: https://idp.home.cianfr.one/api/oidc/userinfo
             login_attribute_path: preferred_username
             groups_attribute_path: groups
             name_attribute_path: name
             use_pkce: true
-            role_attribute_path: contains(groups[*], 'admin') && 'Admin' || 'Editor'
+            role_attribute_path: contains(groups[*], 'operator') && 'Admin' || 'Viewer'
   destination:
     name: in-cluster
     namespace: telemetry

@@ -6,6 +6,7 @@ kind: Kustomization
 resources:
   - application.yaml
   - route.yaml
+  - pocket-id.yaml
 
 generators:
   - ksops.yaml
