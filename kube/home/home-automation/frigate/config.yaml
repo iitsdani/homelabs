@@ -84,7 +84,9 @@ cameras:
     objects:
       filters:
         person:
-          mask: "0.584,0.243,0.587,0.396,0.752,0.461,0.761,0.27"
+          mask:
+            tv:
+              coordinates: "0.584,0.243,0.587,0.396,0.752,0.461,0.761,0.27"
         cat:
           min_score: 0.4
           threshold: 0.6
