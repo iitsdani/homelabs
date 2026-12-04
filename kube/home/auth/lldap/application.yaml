@@ -43,7 +43,7 @@ spec:
               main:
                 image:
                   repository: ghcr.io/lldap/lldap
-                  tag: latest-alpine-rootless@sha256:0b694bb4cf324f2b918c73db13a6518926e5de6a73996c27e0238b1f3d342aae
+                  tag: latest-alpine-rootless@sha256:b3053a01cf8da7246faec374cf9b4b222f539a997e43eb382c02ed4a76657a83
                 env:
                   TZ: Europe/Amsterdam
                   RUST_LOG: debug
