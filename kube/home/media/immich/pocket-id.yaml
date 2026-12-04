@@ -1,0 +1,23 @@
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: immich
+  namespace: media
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  name: Immich
+  clientID: immich
+  isPublic: false
+  pkceEnabled: true
+  callbackUrls:
+    - https://photos.cianfr.one/auth/login
+    - https://photos.cianfr.one/user-settings
+    - app.immich:///oauth-callback
+  clientSecretRef:
+    name: immich-pocket-id-credentials
+    key: client-secret
+  secret:
+    enabled: false

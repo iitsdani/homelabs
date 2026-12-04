@@ -10,3 +10,4 @@ metadata:
         path: ksops
 files:
   - ./immich-config.enc.yaml
+  - ./pocket-id-credentials.enc.yaml

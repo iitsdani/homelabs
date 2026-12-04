@@ -10,6 +10,7 @@ resources:
   - immich-external-library-v1.yaml
   - immich-ml-cache-v3.yaml
   - immich-cnpg-cluster.yaml
+  - pocket-id.yaml
   - machine-learning-application.yaml
   - redis-application.yaml
 
