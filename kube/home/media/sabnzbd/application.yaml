@@ -93,7 +93,7 @@ spec:
             type: persistentVolumeClaim
           downloads:
             enabled: true
-            existingClaim: sabnzbd-downloads-v3
+            existingClaim: sabnzbd-downloads-v2
             globalMounts: [{ path: /downloads }]
             type: persistentVolumeClaim
           media:
