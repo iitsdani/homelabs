@@ -30,7 +30,7 @@ spec:
               enabled: false
             spec:
               external:
-                url: https://idp.home.cianfr.one
+                url: https://id.cianfr.one
                 apiKeySecretRef:
                   name: pocket-id-operator-api-key
                   key: token

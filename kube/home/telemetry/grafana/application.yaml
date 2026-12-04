@@ -96,9 +96,9 @@ spec:
             client_id: grafana
             scopes: openid profile email groups
             empty_scopes: false
-            auth_url: https://idp.home.cianfr.one/authorize
-            token_url: https://idp.home.cianfr.one/api/oidc/token
-            api_url: https://idp.home.cianfr.one/api/oidc/userinfo
+            auth_url: https://id.cianfr.one/authorize
+            token_url: https://id.cianfr.one/api/oidc/token
+            api_url: https://id.cianfr.one/api/oidc/userinfo
             login_attribute_path: preferred_username
             groups_attribute_path: groups
             name_attribute_path: name

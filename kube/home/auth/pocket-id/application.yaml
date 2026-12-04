@@ -45,7 +45,7 @@ spec:
                   tag: v2.19.3
                 env:
                   TZ: Europe/Amsterdam
-                  APP_URL: https://idp.home.cianfr.one
+                  APP_URL: https://id.cianfr.one
                   FILE_BACKEND: database
                   DATABASE_USER:
                     valueFrom:
@@ -100,14 +100,14 @@ spec:
                 port: 1411
 
         route:
-          internal-gw:
+          cloudflare-tunnel:
             enabled: true
             kind: HTTPRoute
-            hostnames: [idp.home.cianfr.one]
+            hostnames: [id.cianfr.one]
             parentRefs:
-              - name: internal-gw
+              - name: cianfr-one-tunnel
                 namespace: networking
-                sectionName: https
+                sectionName: http
             rules:
               - matches:
                   - path: { type: PathPrefix, value: / }

@@ -10,7 +10,7 @@ directives:
     - "https://raw.githubusercontent.com/opencloud-eu/awesome-apps/"
     - "https://idp.cianfr.one"
     - "https://idpx.cianfr.one"
-    - "https://idp.home.cianfr.one"
+    - "https://id.cianfr.one"
   default-src:
     - "'none'"
   font-src:
@@ -27,7 +27,7 @@ directives:
     - "https://docs.opencloud.eu"
     - "https://idp.cianfr.one"
     - "https://idpx.cianfr.one"
-    - "https://idp.home.cianfr.one"
+    - "https://id.cianfr.one"
   img-src:
     - "'self'"
     - "data:"
