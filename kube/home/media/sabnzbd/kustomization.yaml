@@ -7,3 +7,4 @@ resources:
   - application.yaml
   - sabnzbd-config-v2.yaml
   - sabnzbd-downloads-v2.yaml
+  - sabnzbd-downloads-v3.yaml

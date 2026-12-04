@@ -67,7 +67,7 @@ spec:
             labels:
               storage.cianfr.one/nas: "true"
               storage.cianfr.one/longhorn: "true"
-            replicas: 0
+            replicas: 1
             strategy: Recreate
             annotations:
               reloader.stakater.com/auto: "true"
@@ -93,7 +93,7 @@ spec:
             type: persistentVolumeClaim
           downloads:
             enabled: true
-            existingClaim: sabnzbd-downloads-v2
+            existingClaim: sabnzbd-downloads-v3
             globalMounts: [{ path: /downloads }]
             type: persistentVolumeClaim
           media:
