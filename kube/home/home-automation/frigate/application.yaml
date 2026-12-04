@@ -95,7 +95,6 @@ spec:
               reloader.stakater.com/auto: "true"
             containers:
               main:
-                command: ["sleep", "infinity"]
                 image:
                   repository: ghcr.io/blakeblackshear/frigate
                   tag: 0.18.3@sha256:d1a3e0008557bb3f3314d442ecd4ba68e9b16ab7872d64612649f7a6e5156635
@@ -115,7 +114,7 @@ spec:
                     gpu.intel.com/i915: "1"
                 probes:
                   liveness: &health-probe
-                    enabled: false
+                    enabled: true
                     custom: true
                     spec:
                       httpGet:
