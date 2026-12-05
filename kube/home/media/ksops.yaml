@@ -10,3 +10,4 @@ metadata:
         path: ksops
 files:
   - ./media-cnpg-credentials.enc.yaml
+  - ./media-gateway-oidc.enc.yaml

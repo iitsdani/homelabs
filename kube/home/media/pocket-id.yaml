@@ -1,0 +1,81 @@
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: media-admin
+  namespace: media
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  friendlyName: Media Admin
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: media-viewer
+  namespace: media
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  friendlyName: Media Viewer
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: media-gateway
+  namespace: media
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  name: Media Gateway
+  clientID: media-gateway
+  isPublic: false
+  pkceEnabled: true
+  accessTokenDurationMinutes: 60
+  callbackUrls:
+    - https://sonarr.home.cianfr.one/oauth2/callback
+    - https://radarr.home.cianfr.one/oauth2/callback
+    - https://lidarr.home.cianfr.one/oauth2/callback
+    - https://prowlarr.home.cianfr.one/oauth2/callback
+    - https://bazarr.home.cianfr.one/oauth2/callback
+    - https://slskd.home.cianfr.one/oauth2/callback
+  logoutCallbackUrls:
+    - https://sonarr.home.cianfr.one/
+    - https://radarr.home.cianfr.one/
+    - https://lidarr.home.cianfr.one/
+    - https://prowlarr.home.cianfr.one/
+    - https://bazarr.home.cianfr.one/
+    - https://slskd.home.cianfr.one/
+  allowedUserGroups:
+    - name: media-admin
+  clientSecretRef:
+    name: media-gateway-oidc
+    key: client-secret
+  secret:
+    enabled: false
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: forwardauth-security-policy
+  namespace: media
+spec:
+  targetRefs:
+    - { group: gateway.networking.k8s.io, kind: HTTPRoute, name: sonarr }
+    - { group: gateway.networking.k8s.io, kind: HTTPRoute, name: radarr }
+    - { group: gateway.networking.k8s.io, kind: HTTPRoute, name: lidarr }
+    - { group: gateway.networking.k8s.io, kind: HTTPRoute, name: prowlarr }
+    - { group: gateway.networking.k8s.io, kind: HTTPRoute, name: bazarr }
+    - { group: gateway.networking.k8s.io, kind: HTTPRoute, name: slskd }
+  oidc:
+    provider:
+      issuer: https://id.cianfr.one
+    clientID: media-gateway
+    clientSecret:
+      name: media-gateway-oidc
+    scopes: [openid]
+    logoutPath: /oauth2/logout
+    refreshToken: false
