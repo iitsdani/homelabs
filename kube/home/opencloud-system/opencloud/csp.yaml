@@ -8,7 +8,6 @@ directives:
     # - "https://${COMPANION_DOMAIN|companion.opencloud.test}/"
     # - "wss://${COMPANION_DOMAIN|companion.opencloud.test}/"
     - "https://raw.githubusercontent.com/opencloud-eu/awesome-apps/"
-    - "https://idp.cianfr.one"
     - "https://idpx.cianfr.one"
     - "https://id.cianfr.one"
   default-src:
@@ -25,7 +24,6 @@ directives:
     # - "https://${COLLABORA_DOMAIN|collabora.opencloud.test}/"
     # This is needed for the external-sites web extension when embedding sites
     - "https://docs.opencloud.eu"
-    - "https://idp.cianfr.one"
     - "https://idpx.cianfr.one"
     - "https://id.cianfr.one"
   img-src:

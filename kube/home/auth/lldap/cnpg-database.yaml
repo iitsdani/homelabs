@@ -9,4 +9,4 @@ spec:
     name: auth-cnpg-cluster
   name: lldap
   owner: lldap
-  databaseReclaimPolicy: retain
+  databaseReclaimPolicy: delete

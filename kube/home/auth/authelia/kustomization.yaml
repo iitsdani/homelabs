@@ -4,10 +4,4 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - application.yaml
   - authelia-cnpg-cluster.yaml
-  - forwardauth-referencegrant.yaml
-  - redis-application.yaml
-
-generators:
-  - ksops.yaml
