@@ -27,7 +27,7 @@ auth_oidc:
   id_token_signing_alg: "RS256"
   features:
     automatic_user_linking: true
-    require_existing_user: true
+    require_existing_user: false
     automatic_person_creation: false
   claims:
     display_name: name
