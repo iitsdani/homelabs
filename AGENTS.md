@@ -10,6 +10,12 @@ In short:
 - Kubernetes cluster uses k3s, which is installed through Nixpkgs and configured through a dedicated Nix module
 - Apps deployed on the Kubernetes cluster through GitOps with ArgoCD, looking at the `kube/` folder.
 
+## On `push rejected`
+
+No merge strategy against `main`; rather use `git pull --rebase` or, in general, rebase against `origin/main`.
+
+Linear history only.
+
 ## Interacting with the home servers
 
 When debugging or investigating issues or current status of the home servers, you should access the machine through SSH:
