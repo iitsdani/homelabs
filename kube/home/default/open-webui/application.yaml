@@ -43,20 +43,16 @@ spec:
           tag: v0.13.5
         sso:
           enabled: true
-          enableSignup: true
-          enableRoleManagement: true
-          roleManagement:
-            rolesClaim: groups
-            allowedRoles: "*"
-            adminRoles: admin
+          enableSignup: false
+          enableRoleManagement: false
           oidc:
             enabled: true
             clientId: open-webui
-            clientExistingSecret: open-webui-secrets
-            clientExistingSecretKey: oidc-client-secret
-            providerUrl: https://idp.cianfr.one/.well-known/openid-configuration
-            providerName: Authelia
-            scopes: "openid email profile groups"
+            clientExistingSecret: open-webui-pocket-id-credentials
+            clientExistingSecretKey: client-secret
+            providerUrl: https://id.cianfr.one/.well-known/openid-configuration
+            providerName: Pocket ID
+            scopes: "openid email profile"
         extraEnvVars:
           - name: OPENAI_API_CONFIGS
             value: '{"0":{"enable":true,"prefix_id":"codex"}}'
@@ -66,6 +62,12 @@ spec:
             value: https://chat.home.cianfr.one
           - name: OAUTH_MERGE_ACCOUNTS_BY_EMAIL
             value: "true"
+          - name: ENABLE_OAUTH_PERSISTENT_CONFIG
+            value: "false"
+          - name: OPENID_REDIRECT_URI
+            value: https://chat.home.cianfr.one/oauth/oidc/callback
+          - name: OAUTH_TOKEN_ENDPOINT_AUTH_METHOD
+            value: client_secret_basic
           - name: CORS_ALLOW_ORIGIN
             value: https://chat.home.cianfr.one
           - name: OAUTH_CODE_CHALLENGE_METHOD
