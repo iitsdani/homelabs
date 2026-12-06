@@ -38,8 +38,6 @@ spec:
 
   managed:
     roles:
-      - name: lldap
-        ensure: absent
       - name: pocketid
         login: true
         superuser: false
