@@ -10,3 +10,4 @@ metadata:
         path: ksops
 files:
   - ./open-webui-secrets.enc.yaml
+  - ./pocket-id-credentials.enc.yaml
