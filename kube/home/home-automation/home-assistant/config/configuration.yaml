@@ -21,14 +21,14 @@ http:
     - "100.0.0.0/8" # Tailnet
 
 auth_oidc:
-  display_name: "Authelia"
-  client_id: !env_var HASS_OAUTH_CLIENT_ID
-  client_secret: !env_var HASS_OAUTH_CLIENT_SECRET
-  discovery_url: "https://idp.cianfr.one/.well-known/openid-configuration"
+  display_name: "Pocket ID"
+  client_id: home-assistant
+  discovery_url: "https://id.cianfr.one/.well-known/openid-configuration"
   id_token_signing_alg: "RS256"
   features:
     automatic_user_linking: true
-    automatic_person_creation: true
+    require_existing_user: true
+    automatic_person_creation: false
   claims:
     display_name: name
     username: preferred_username

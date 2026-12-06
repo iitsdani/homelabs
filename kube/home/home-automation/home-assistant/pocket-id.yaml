@@ -1,0 +1,49 @@
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: home-admin
+  namespace: home-automation
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  friendlyName: Home Admin
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: home-member
+  namespace: home-automation
+  annotations:
+    argocd.argoproj.io/sync-wave: "-2"
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  friendlyName: Home Member
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: home-assistant
+  namespace: home-automation
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  name: Home Assistant
+  clientID: home-assistant
+  isPublic: true
+  pkceEnabled: true
+  callbackUrls:
+    - https://hass.home.cianfr.one/auth/oidc/callback
+  allowedUserGroups:
+    - name: home-admin
+    - name: home-member
+  secret:
+    enabled: false
