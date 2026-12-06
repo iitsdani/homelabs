@@ -1,0 +1,25 @@
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: jellyfin
+  namespace: media
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  name: Jellyfin
+  clientID: jellyfin
+  isPublic: false
+  pkceEnabled: true
+  callbackUrls:
+    - https://media.cianfr.one/sso/OID/redirect/pocketid
+    - https://media.cianfr.one/sso/OID/r/pocketid
+  allowedUserGroups:
+    - name: media-admin
+    - name: media-viewer
+  clientSecretRef:
+    name: jellyfin-pocket-id-credentials
+    key: client-secret
+  secret:
+    enabled: false
