@@ -43,7 +43,7 @@ spec:
           tag: v0.13.5
         sso:
           enabled: true
-          enableSignup: false
+          enableSignup: true
           enableRoleManagement: false
           oidc:
             enabled: true
@@ -57,6 +57,8 @@ spec:
           - name: OPENAI_API_CONFIGS
             value: '{"0":{"enable":true,"prefix_id":"codex"}}'
           - name: ENABLE_SIGNUP
+            value: "false"
+          - name: ENABLE_PASSWORD_AUTH
             value: "false"
           - name: WEBUI_URL
             value: https://chat.home.cianfr.one
