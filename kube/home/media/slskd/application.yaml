@@ -42,7 +42,7 @@ spec:
               - IPv4
               - IPv6
             annotations:
-              io.cilium/lb-ipam-ips: "10.0.3.2,2a02:a469:9060:3::2"
+              io.cilium/lb-ipam-ips: "10.0.3.2,2a0d:b287:dc20:1d02::2"
             ports:
               slsk:
                 port: 50429

@@ -34,6 +34,6 @@ spec:
       envoyService:
         externalTrafficPolicy: Local
         annotations:
-          io.cilium/lb-ipam-ips: "10.0.3.10,2a02:a469:9060:3::10"
+          io.cilium/lb-ipam-ips: "10.0.3.10,2a0d:b287:dc20:1d02::10"
       envoyPDB:
         minAvailable: 1
