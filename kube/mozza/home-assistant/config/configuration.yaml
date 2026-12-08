@@ -1,8 +1,17 @@
 ---
 default_config:
 
-http:
-  use_x_forwarded_for: true
-  trusted_proxies:
-    - "10.42.0.0/16"
-    - "fd00:cafe:42::/48"
+auth_oidc:
+  display_name: Pocket ID
+  client_id: mozza-home-assistant
+  discovery_url: https://id.cianfr.one/.well-known/openid-configuration
+  id_token_signing_alg: RS256
+  features:
+    automatic_person_creation: false
+  claims:
+    display_name: name
+    username: preferred_username
+    groups: groups
+  roles:
+    admin: mozzagrogna-admin
+    user: mozzagrogna-member

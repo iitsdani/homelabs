@@ -6,6 +6,7 @@ kind: Kustomization
 resources:
   - application.yaml
   - home-assistant-config.yaml
+  - pocket-id.yaml
 
 configMapGenerator:
   - name: home-assistant-configuration
