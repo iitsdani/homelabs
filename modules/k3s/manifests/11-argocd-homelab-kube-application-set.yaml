@@ -79,3 +79,61 @@ spec:
           - ServerSideApply=true
           - ApplyOutOfSyncOnly=true
           - SkipDryRunOnMissingResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ns-mozza
+  namespace: argo-system
+spec:
+  project: default
+  source:
+    repoURL: git@github.com:iitsdani/homelabs.git
+    targetRevision: main
+    path: kube/mozza
+  destination:
+    name: in-cluster
+    namespace: argo-system
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+      - ServerSideApply=true
+      - ApplyOutOfSyncOnly=true
+      - SkipDryRunOnMissingResource=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: mozza-apps
+  namespace: argo-system
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: &repo git@github.com:iitsdani/homelabs.git
+        revision: main
+        directories:
+          - path: kube/mozza/*
+  template:
+    metadata:
+      name: "app-mozza-{{.path.basename}}"
+    spec:
+      project: default
+      source:
+        repoURL: *repo
+        targetRevision: main
+        path: "{{.path.path}}"
+      destination:
+        name: in-cluster
+        namespace: mozza
+      syncPolicy:
+        automated:
+          selfHeal: true
+          prune: true
+        syncOptions:
+          - ServerSideApply=true
+          - ApplyOutOfSyncOnly=true
+          - SkipDryRunOnMissingResource=true
