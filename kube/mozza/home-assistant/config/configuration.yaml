@@ -1,6 +1,9 @@
 ---
 default_config:
 
+frontend:
+  themes: !include_dir_merge_named themes
+
 auth_oidc:
   display_name: Pocket ID
   client_id: mozza-home-assistant
