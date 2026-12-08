@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://www.schemastore.org/kustomization.json
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - application.yaml
+  - home-assistant-config.yaml
+
+configMapGenerator:
+  - name: home-assistant-configuration
+    namespace: mozza
+    files:
+      - config/configuration.yaml
+
+generatorOptions:
+  disableNameSuffixHash: true

@@ -14,6 +14,7 @@ resources:
   - external-gw-gateway-http-redirect.yaml
   - internal-gw-envoyproxy.yaml
   - internal-gw-certificate.yaml
+  - internal-gw-mozza-certificate.yaml
   - internal-gw-gateway.yaml
   - internal-gw-gateway-http-redirect.yaml
   - controller-metrics.yaml
