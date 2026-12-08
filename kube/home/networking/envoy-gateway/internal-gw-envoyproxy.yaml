@@ -36,5 +36,6 @@ spec:
         loadBalancerClass: tailscale
         annotations:
           tailscale.com/hostname: internal-gw
+          tailscale.com/tags: "tag:k8s,tag:k8s-internal-gw"
       envoyPDB:
         minAvailable: 1

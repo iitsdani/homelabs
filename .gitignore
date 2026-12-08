@@ -10,3 +10,4 @@
 # Miscellaneous
 .DS_Store
 backup.rsc
+/networking/tailscale/policy.yaml
