@@ -6,6 +6,6 @@
     "--ssh"
     "--accept-dns"
     "--advertise-exit-node"
-    "--advertise-tags=tag:vm,tag:region-nl"
+    "--advertise-tags=tag:vm,tag:region-nl,tag:k8s-node"
   ];
 }

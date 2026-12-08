@@ -8,6 +8,6 @@
     "--accept-dns"
     "--accept-risk=all"
     "--advertise-exit-node"
-    "--advertise-tags=tag:server,tag:region-nl"
+    "--advertise-tags=tag:server,tag:region-nl,tag:k8s-node"
   ];
 }
