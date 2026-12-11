@@ -1,0 +1,107 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: anisette
+  namespace: argo-system
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://bjw-s-labs.github.io/helm-charts
+    chart: app-template
+    targetRevision: 5.0.1
+    helm:
+      releaseName: anisette
+      valuesObject:
+        defaultPodOptions:
+          labels:
+            storage.cianfr.one/longhorn: "true"
+
+        controllers:
+          main:
+            type: deployment
+            replicas: 1
+            strategy: Recreate
+            initContainers:
+              permissions:
+                image: &image
+                  repository: docker.io/dadoum/anisette-v3-server
+                  tag: latest@sha256:270729f9d47c46d6309e7458655ae8a0ac19409042ecafaaf11a80a71fa1e8dc
+                command:
+                  - /bin/sh
+                  - -ec
+                  - chown "$(id -u Alcoholic):$(id -g Alcoholic)" /data
+                securityContext:
+                  runAsUser: 0
+            containers:
+              main:
+                image: *image
+                probes:
+                  liveness: &probe
+                    enabled: true
+                    custom: true
+                    spec:
+                      tcpSocket:
+                        port: 6969
+                      initialDelaySeconds: 10
+                      periodSeconds: 10
+                  readiness: *probe
+                  startup:
+                    enabled: true
+                    custom: true
+                    spec:
+                      tcpSocket:
+                        port: 6969
+                      failureThreshold: 60
+                      periodSeconds: 10
+                resources:
+                  requests:
+                    cpu: 50m
+                    memory: 128Mi
+                  limits:
+                    memory: 512Mi
+
+        service:
+          main:
+            controller: main
+            type: ClusterIP
+            forceRename: anisette
+            ports:
+              http:
+                port: 6969
+          tailscale:
+            controller: main
+            type: LoadBalancer
+            loadBalancerClass: tailscale
+            annotations:
+              tailscale.com/hostname: anisette
+            ports:
+              http:
+                port: 6969
+
+        persistence:
+          data:
+            enabled: true
+            type: persistentVolumeClaim
+            existingClaim: anisette-data
+            advancedMounts:
+              main:
+                permissions:
+                  - path: /data
+                main:
+                  - path: /home/Alcoholic/.config/anisette-v3
+  destination:
+    name: in-cluster
+    namespace: home-automation
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+      - ServerSideApply=true
+      - ApplyOutOfSyncOnly=true
+      - SkipDryRunOnMissingResource=true
