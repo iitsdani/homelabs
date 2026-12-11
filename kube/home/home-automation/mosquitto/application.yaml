@@ -82,11 +82,24 @@ spec:
           main:
             controller: main
             type: ClusterIP
+            forceRename: mosquitto
             ports:
               mqtt:
                 port: 1883
               ws:
                 port: 1882
+
+          lan:
+            controller: main
+            type: LoadBalancer
+            ipFamilyPolicy: SingleStack
+            ipFamilies:
+              - IPv4
+            annotations:
+              io.cilium/lb-ipam-ips: "10.0.3.5"
+            ports:
+              mqtt:
+                port: 1883
 
         route:
           main:
