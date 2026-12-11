@@ -73,15 +73,24 @@ spec:
             ports:
               http:
                 port: 6969
-          tailscale:
-            controller: main
-            type: LoadBalancer
-            loadBalancerClass: tailscale
-            annotations:
-              tailscale.com/hostname: anisette
-            ports:
-              http:
-                port: 6969
+
+        route:
+          internal-gw:
+            enabled: true
+            kind: HTTPRoute
+            hostnames:
+              - anisette.home.cianfr.one
+            parentRefs:
+              - name: internal-gw
+                namespace: networking
+                sectionName: https
+            rules:
+              - matches:
+                  - path:
+                      type: PathPrefix
+                      value: /
+                backendRefs:
+                  - identifier: main
 
         persistence:
           data:
