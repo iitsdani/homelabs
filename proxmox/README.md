@@ -11,6 +11,5 @@ terragrunt run -- plan -input=false -detailed-exitcode
 
 ## Adoption baseline
 
-- `nl-pve-01/104` (`powermaster`): imported in place. The pinned provider's importer records the container ID but does not populate `vm_id` or the deprecated `timeout_start`; ignore those import-only diffs. The source template is not reported by Proxmox. Container timezone remains host-managed because the provider has no timezone argument. USB passthrough uses the existing node-local device path.
 - QEMU guests `100`, `101`, and `102`: each uses direct PCI passthrough. Review provider readback and token write requirements before adopting; converting those devices to named PCI mappings is a separate change.
 - Host networking, storage, and quorum settings are not managed by this unit yet.
