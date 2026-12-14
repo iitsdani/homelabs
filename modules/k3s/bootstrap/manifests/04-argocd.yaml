@@ -10,7 +10,7 @@ spec:
   bootstrap: true
   repo: https://argoproj.github.io/argo-helm
   chart: argo-cd
-  version: "10.20.9"
+  version: "10.20.10"
   targetNamespace: argo-system
   createNamespace: true
   valuesContent: |-
