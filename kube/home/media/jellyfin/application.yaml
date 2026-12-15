@@ -134,7 +134,10 @@ spec:
                 namespace: networking
                 sectionName: https
             rules:
-              - matches:
+              - timeouts:
+                  # Video streams can outlast the gateway's default request timeout.
+                  request: 0s
+                matches:
                   - path:
                       type: PathPrefix
                       value: /
