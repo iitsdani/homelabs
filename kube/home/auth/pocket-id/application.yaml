@@ -48,6 +48,7 @@ spec:
                   APP_URL: https://id.cianfr.one
                   CACHE_PATH: /app/data/cache
                   FILE_BACKEND: database
+                  LOG_JSON: "true"
                   DATABASE_USER:
                     valueFrom:
                       secretKeyRef:
