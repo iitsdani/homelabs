@@ -46,6 +46,7 @@ spec:
                 env:
                   TZ: Europe/Amsterdam
                   APP_URL: https://id.cianfr.one
+                  CACHE_PATH: /app/data/cache
                   FILE_BACKEND: database
                   DATABASE_USER:
                     valueFrom:
