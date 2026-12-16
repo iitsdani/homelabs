@@ -141,7 +141,6 @@ spec:
                   - --alpha-config=/etc/oauth2-proxy/config.yaml
                   - --email-domain=*
                   - --redirect-url=https://frigate.home.cianfr.one/oauth2/callback
-                  - --skip-provider-button=true
                   - --cookie-secure=true
                   - --cookie-samesite=lax
                   - --cookie-expire=1h

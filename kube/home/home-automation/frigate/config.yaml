@@ -7,7 +7,7 @@ auth:
 proxy:
   auth_secret: "{FRIGATE_PROXY_AUTH_SECRET}"
   default_role: viewer
-  logout_url: /oauth2/sign_out
+  logout_url: /oauth2/sign_out?rd=%2Foauth2%2Fsign_in
   header_map:
     user: x-forwarded-user
     role: x-forwarded-groups
