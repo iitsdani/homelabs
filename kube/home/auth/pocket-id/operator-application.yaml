@@ -13,15 +13,13 @@ spec:
   source:
     repoURL: oci://ghcr.io/aclerici38/charts/pocket-id-operator
     path: .
-    targetRevision: 0.16.3
+    targetRevision: 1.1.0
     helm:
       releaseName: pocket-id-operator
       valuesObject:
         operator:
           autoGenerateLogos: false
           timezone: Europe/Amsterdam
-        instance:
-          enabled: false
         pocket-id-instance:
           instance:
             enabled: true
