@@ -1,6 +1,22 @@
 # yaml-language-server: $schema=https://frigate.home.cianfr.one/api/config/schema.json
 version: 0.18-0
 
+auth:
+  enabled: false
+
+proxy:
+  auth_secret: "{FRIGATE_PROXY_AUTH_SECRET}"
+  default_role: viewer
+  logout_url: /oauth2/sign_out
+  header_map:
+    user: x-forwarded-user
+    role: x-forwarded-groups
+    role_map:
+      admin:
+        - home-admin
+      viewer:
+        - home-member
+
 mqtt:
   host: "mosquitto.home-automation.svc.cluster.local"
   port: 1883

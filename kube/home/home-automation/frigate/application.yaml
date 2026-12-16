@@ -54,6 +54,8 @@ spec:
                 primary: true
               http-auth:
                 port: 8971
+              oauth2-proxy:
+                port: 4180
               rtmp:
                 port: 1935
               rtsp:
@@ -83,7 +85,7 @@ spec:
                       value: /
                 backendRefs:
                   - identifier: main
-                    port: http
+                    port: oauth2-proxy
 
         controllers:
           main:
@@ -102,6 +104,11 @@ spec:
                 env:
                   TZ: Europe/Amsterdam
                   CONFIG_FILE: /config/config.yaml
+                  FRIGATE_PROXY_AUTH_SECRET:
+                    valueFrom:
+                      secretKeyRef:
+                        name: frigate-proxy
+                        key: proxy-secret
                 envFrom:
                   - secretRef:
                       name: frigate-secrets
@@ -126,6 +133,34 @@ spec:
                   readiness: *health-probe
                   startup:
                     enabled: false
+              oauth2-proxy:
+                image:
+                  repository: quay.io/oauth2-proxy/oauth2-proxy
+                  tag: v7.15.0
+                args:
+                  - --alpha-config=/etc/oauth2-proxy/config.yaml
+                  - --email-domain=*
+                  - --redirect-url=https://frigate.home.cianfr.one/oauth2/callback
+                  - --skip-provider-button=true
+                  - --cookie-secure=true
+                  - --cookie-samesite=lax
+                  - --cookie-expire=1h
+                env:
+                  OAUTH2_PROXY_COOKIE_SECRET:
+                    valueFrom:
+                      secretKeyRef:
+                        name: frigate-proxy
+                        key: cookie-secret
+                  OAUTH2_PROXY_CLIENT_SECRET_VALUE:
+                    valueFrom:
+                      secretKeyRef:
+                        name: frigate-oidc-credentials
+                        key: client_secret
+                  FRIGATE_PROXY_AUTH_SECRET:
+                    valueFrom:
+                      secretKeyRef:
+                        name: frigate-proxy
+                        key: proxy-secret
 
         persistence:
           config:
@@ -139,6 +174,13 @@ spec:
             globalMounts:
               - path: /config/config.yaml
                 subPath: config.yaml
+                readOnly: true
+          oauth2-proxy-config:
+            type: configMap
+            name: frigate-oauth2-proxy-configuration
+            globalMounts:
+              - path: /etc/oauth2-proxy/config.yaml
+                subPath: oauth2-proxy.yaml
                 readOnly: true
           media:
             type: persistentVolumeClaim

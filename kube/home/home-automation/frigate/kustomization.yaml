@@ -8,6 +8,7 @@ resources:
   - frigate-config-v2.yaml
   - frigate-exports-v1.yaml
   - frigate-recordings-v1.yaml
+  - pocket-id.yaml
 
 generators:
   - ksops.yaml
@@ -17,6 +18,10 @@ configMapGenerator:
     namespace: home-automation
     files:
       - ./config.yaml
+  - name: frigate-oauth2-proxy-configuration
+    namespace: home-automation
+    files:
+      - ./oauth2-proxy.yaml
 
 generatorOptions:
   disableNameSuffixHash: true
