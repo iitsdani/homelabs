@@ -1,0 +1,150 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: mozza-mosquitto
+  namespace: argo-system
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://bjw-s-labs.github.io/helm-charts
+    chart: app-template
+    targetRevision: 5.0.1
+    helm:
+      releaseName: mosquitto
+      valuesObject:
+        defaultPodOptions:
+          labels:
+            storage.cianfr.one/longhorn: "true"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1883
+            runAsGroup: 1883
+            fsGroup: 1883
+            fsGroupChangePolicy: OnRootMismatch
+            seccompProfile:
+              type: RuntimeDefault
+
+        controllers:
+          main:
+            type: deployment
+            labels:
+              storage.cianfr.one/longhorn: "true"
+            replicas: 1
+            strategy: Recreate
+            annotations:
+              reloader.stakater.com/auto: "true"
+            initContainers:
+              password-file:
+                image: &mosquitto-image
+                  repository: docker.io/library/eclipse-mosquitto
+                  tag: 2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
+                command:
+                  - /bin/sh
+                  - -ec
+                  - umask 077 && cp /credentials/users /auth/passwd && chmod 600 /auth/passwd && mosquitto_passwd -U /auth/passwd
+                securityContext:
+                  allowPrivilegeEscalation: false
+                  capabilities:
+                    drop:
+                      - ALL
+                  readOnlyRootFilesystem: true
+            containers:
+              main:
+                image: *mosquitto-image
+                probes:
+                  liveness: &probe
+                    enabled: true
+                    custom: true
+                    spec:
+                      tcpSocket:
+                        port: 1883
+                      initialDelaySeconds: 5
+                      periodSeconds: 10
+                  readiness: *probe
+                securityContext:
+                  runAsNonRoot: true
+                  runAsUser: 1883
+                  runAsGroup: 1883
+                  seccompProfile:
+                    type: RuntimeDefault
+                  allowPrivilegeEscalation: false
+                  capabilities:
+                    drop:
+                      - ALL
+                  readOnlyRootFilesystem: true
+
+        service:
+          main:
+            controller: main
+            type: ClusterIP
+            forceRename: mosquitto
+            ports:
+              mqtt:
+                port: 1883
+          lan:
+            controller: main
+            type: LoadBalancer
+            ipFamilyPolicy: SingleStack
+            ipFamilies:
+              - IPv4
+            annotations:
+              io.cilium/lb-ipam-ips: "10.0.3.5"
+            ports:
+              mqtt:
+                port: 1883
+
+        persistence:
+          credentials:
+            type: secret
+            name: mosquitto-users
+            advancedMounts:
+              main:
+                password-file:
+                  - path: /credentials
+                    readOnly: true
+          auth:
+            type: emptyDir
+            medium: Memory
+            advancedMounts:
+              main:
+                password-file:
+                  - path: /auth
+                  - path: /tmp
+                main:
+                  - path: /auth
+                    readOnly: true
+          config:
+            enabled: true
+            type: configMap
+            name: mosquitto-config
+            globalMounts:
+              - path: /mosquitto/config/mosquitto.conf
+                subPath: mosquitto.conf
+                readOnly: true
+          data:
+            enabled: true
+            type: persistentVolumeClaim
+            existingClaim: mosquitto-data
+            globalMounts:
+              - path: /mosquitto/data
+          log:
+            enabled: true
+            type: emptyDir
+            globalMounts:
+              - path: /mosquitto/log
+  destination:
+    name: in-cluster
+    namespace: mozza
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+      - ServerSideApply=true
+      - ApplyOutOfSyncOnly=true
+      - SkipDryRunOnMissingResource=true
