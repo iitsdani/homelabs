@@ -43,7 +43,7 @@ spec:
               main:
                 image:
                   repository: brandawg93/peanut
-                  tag: 6.3.0
+                  tag: 6.4.0
                 env:
                   TZ: Europe/Amsterdam
                   WEB_HOST: 0.0.0.0
