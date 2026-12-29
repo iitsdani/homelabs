@@ -162,6 +162,7 @@ cameras:
       user: "{FRIGATE_E1_ZOOM_03_USERNAME}"
       password: "{FRIGATE_E1_ZOOM_03_ONVIF_PASSWORD}"
     ffmpeg:
+      apple_compatibility: true
       output_args:
         record: preset-record-generic-audio-copy
       inputs:
