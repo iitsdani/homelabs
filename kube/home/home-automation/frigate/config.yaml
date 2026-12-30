@@ -80,20 +80,20 @@ model:
 go2rtc:
   streams:
     e1-zoom-01:
-      - "rtsp://reostream.home-automation.svc.cluster.local:8561/e1-zoom-01#backchannel=0"
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-01#backchannel=0"
     e1-zoom-01-sub:
-      - "rtsp://reostream.home-automation.svc.cluster.local:8561/e1-zoom-01_sub"
-      - "rtsp://reostream.home-automation.svc.cluster.local:8561/e1-zoom-01_opus"
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-01_sub"
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-01_opus"
     e1-zoom-02:
-      - "rtsp://reostream.home-automation.svc.cluster.local:8561/e1-zoom-02#backchannel=0"
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-02#backchannel=0"
     e1-zoom-02-sub:
-      - "rtsp://reostream.home-automation.svc.cluster.local:8561/e1-zoom-02_sub"
-      - "rtsp://reostream.home-automation.svc.cluster.local:8561/e1-zoom-02_opus"
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-02_sub"
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-02_opus"
     e1-zoom-03:
-      - "rtsp://reostream.home-automation.svc.cluster.local:8561/e1-zoom-03#backchannel=0"
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-03#backchannel=0"
     e1-zoom-03-sub:
-      - "rtsp://reostream.home-automation.svc.cluster.local:8561/e1-zoom-03_sub"
-      - "rtsp://reostream.home-automation.svc.cluster.local:8561/e1-zoom-03_opus"
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-03_sub"
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-03_opus"
 
 cameras:
   e1-zoom-01:
@@ -106,10 +106,11 @@ cameras:
           min_score: 0.4
           threshold: 0.6
     onvif:
-      host: "{FRIGATE_E1_ZOOM_01_HOST}"
-      port: 8000
-      user: "{FRIGATE_E1_ZOOM_01_RTSP_USERNAME}"
-      password: "{FRIGATE_E1_ZOOM_01_RTSP_PASSWORD}"
+      host: reostream.home-automation.svc.cluster.local
+      port: 8563
+      user: frigate
+      password: "{FRIGATE_REOSTREAM_PASSWORD}"
+      profile: e1-zoom-01
     ffmpeg:
       output_args:
         record: preset-record-generic-audio-copy
@@ -133,10 +134,11 @@ cameras:
             tv:
               coordinates: "0.584,0.243,0.587,0.396,0.752,0.461,0.761,0.27"
     onvif:
-      host: "{FRIGATE_E1_ZOOM_02_HOST}"
-      port: 8000
-      user: "{FRIGATE_E1_ZOOM_02_RTSP_USERNAME}"
-      password: "{FRIGATE_E1_ZOOM_02_RTSP_PASSWORD}"
+      host: reostream.home-automation.svc.cluster.local
+      port: 8563
+      user: frigate
+      password: "{FRIGATE_REOSTREAM_PASSWORD}"
+      profile: e1-zoom-02
     ffmpeg:
       output_args:
         record: preset-record-generic-audio-copy
@@ -154,10 +156,11 @@ cameras:
       streams:
         e1-zoom-03-sub: e1-zoom-03-sub
     onvif:
-      host: "{FRIGATE_E1_ZOOM_03_HOST}"
-      port: 8000
-      user: "{FRIGATE_E1_ZOOM_03_USERNAME}"
-      password: "{FRIGATE_E1_ZOOM_03_ONVIF_PASSWORD}"
+      host: reostream.home-automation.svc.cluster.local
+      port: 8563
+      user: frigate
+      password: "{FRIGATE_REOSTREAM_PASSWORD}"
+      profile: e1-zoom-03
     ffmpeg:
       apple_compatibility: true
       output_args:

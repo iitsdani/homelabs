@@ -2,6 +2,15 @@ listen = "127.0.0.1:8560"
 
 [rtsp]
 listen = "0.0.0.0:8561"
+username = "frigate"
+password = "$REOSTREAM_PROXY_PASSWORD"
+
+[control]
+listen = "127.0.0.1:8562"
+password = "$REOSTREAM_PROXY_PASSWORD"
+
+[onvif]
+listen = "0.0.0.0:8563"
 
 [[camera]]
 name = "e1-zoom-01"
