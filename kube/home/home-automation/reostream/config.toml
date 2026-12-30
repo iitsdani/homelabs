@@ -17,21 +17,21 @@ name = "e1-zoom-01"
 address = "$REOSTREAM_E1_ZOOM_01_HOST"
 username = "$REOSTREAM_E1_ZOOM_01_USERNAME"
 password = "$REOSTREAM_E1_ZOOM_01_PASSWORD"
-streams = ["main", "sub"]
-rtsp = ["main", "sub"]
+streams = ["main", "sub", "extern"]
+rtsp = ["main", "sub", "extern"]
 
 [[camera]]
 name = "e1-zoom-02"
 address = "$REOSTREAM_E1_ZOOM_02_HOST"
 username = "$REOSTREAM_E1_ZOOM_02_USERNAME"
 password = "$REOSTREAM_E1_ZOOM_02_PASSWORD"
-streams = ["main", "sub"]
-rtsp = ["main", "sub"]
+streams = ["main", "sub", "extern"]
+rtsp = ["main", "sub", "extern"]
 
 [[camera]]
 name = "e1-zoom-03"
 address = "$REOSTREAM_E1_ZOOM_03_HOST"
 username = "$REOSTREAM_E1_ZOOM_03_USERNAME"
 password = "$REOSTREAM_E1_ZOOM_03_PASSWORD"
-streams = ["main", "sub"]
-rtsp = ["main", "sub"]
+streams = ["main", "sub", "extern"]
+rtsp = ["main", "sub", "extern"]

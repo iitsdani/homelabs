@@ -84,22 +84,31 @@ go2rtc:
     e1-zoom-01-sub:
       - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-01_sub"
       - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-01_opus"
+    e1-zoom-01-extern:
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-01_extern"
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-01_opus"
     e1-zoom-02:
       - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-02#backchannel=0"
     e1-zoom-02-sub:
       - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-02_sub"
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-02_opus"
+    e1-zoom-02-extern:
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-02_extern"
       - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-02_opus"
     e1-zoom-03:
       - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-03#backchannel=0"
     e1-zoom-03-sub:
       - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-03_sub"
       - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-03_opus"
+    e1-zoom-03-extern:
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-03_extern"
+      - "rtsp://frigate:{FRIGATE_REOSTREAM_PASSWORD}@reostream.home-automation.svc.cluster.local:8561/e1-zoom-03_opus"
 
 cameras:
   e1-zoom-01:
     live:
       streams:
-        e1-zoom-01-sub: e1-zoom-01-sub
+        e1-zoom-01-extern: e1-zoom-01-extern
     objects:
       filters:
         cat:
@@ -126,7 +135,7 @@ cameras:
   e1-zoom-02:
     live:
       streams:
-        e1-zoom-02-sub: e1-zoom-02-sub
+        e1-zoom-02-extern: e1-zoom-02-extern
     objects:
       filters:
         person:
@@ -154,7 +163,7 @@ cameras:
   e1-zoom-03:
     live:
       streams:
-        e1-zoom-03-sub: e1-zoom-03-sub
+        e1-zoom-03-extern: e1-zoom-03-extern
     onvif:
       host: reostream.home-automation.svc.cluster.local
       port: 8563
