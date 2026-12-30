@@ -23,6 +23,7 @@ spec:
             runAsNonRoot: true
             runAsUser: 65532
             runAsGroup: 65532
+            fsGroup: 65532
             seccompProfile:
               type: RuntimeDefault
 
@@ -87,6 +88,10 @@ spec:
                   readiness: *probe
 
         persistence:
+          ptz-cache:
+            type: emptyDir
+            globalMounts:
+              - path: /etc/reostream/ptz
           config:
             type: configMap
             name: reostream-config
