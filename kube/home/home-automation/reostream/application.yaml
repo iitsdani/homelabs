@@ -1,0 +1,103 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: reostream
+  namespace: argo-system
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://bjw-s-labs.github.io/helm-charts
+    chart: app-template
+    targetRevision: 5.1.0
+    helm:
+      releaseName: reostream
+      valuesObject:
+        defaultPodOptions:
+          automountServiceAccountToken: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            seccompProfile:
+              type: RuntimeDefault
+
+        service:
+          main:
+            controller: main
+            ports:
+              rtsp:
+                port: 8561
+                primary: true
+
+        networkpolicies:
+          main:
+            controller: main
+            policyTypes:
+              - Ingress
+            rules:
+              ingress:
+                - from:
+                    - podSelector:
+                        matchLabels:
+                          app.kubernetes.io/instance: frigate
+                          app.kubernetes.io/name: frigate
+                  ports:
+                    - protocol: TCP
+                      port: 8561
+
+        controllers:
+          main:
+            type: deployment
+            revisionHistoryLimit: 3
+            strategy: Recreate
+            annotations:
+              secret.reloader.stakater.com/reload: reostream-secrets
+            containers:
+              main:
+                image:
+                  repository: ghcr.io/volttech21/reostream
+                  tag: 0.2.22@sha256:46aa30022481b27df73a8bd05d38676a3981a31a6ab9a2cb54e97a525224cf89
+                  pullPolicy: IfNotPresent
+                args:
+                  - -config
+                  - /etc/reostream/config.toml
+                envFrom:
+                  - secretRef:
+                      name: reostream-secrets
+                securityContext:
+                  allowPrivilegeEscalation: false
+                  capabilities:
+                    drop:
+                      - ALL
+                probes:
+                  liveness: &probe
+                    enabled: true
+                    spec:
+                      tcpSocket:
+                        port: 8561
+                  readiness: *probe
+
+        persistence:
+          config:
+            type: configMap
+            name: reostream-config
+            globalMounts:
+              - path: /etc/reostream/config.toml
+                subPath: config.toml
+                readOnly: true
+  destination:
+    name: in-cluster
+    namespace: home-automation
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: true
+    syncOptions:
+      - ServerSideApply=true
+      - ApplyOutOfSyncOnly=true
+      - SkipDryRunOnMissingResource=true
