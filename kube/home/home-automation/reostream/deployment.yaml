@@ -4,7 +4,7 @@ kind: Deployment
 metadata:
   name: reostream
   annotations:
-    secret.reloader.stakater.com/reload: frigate-secrets
+    secret.reloader.stakater.com/reload: reostream-secrets
 spec:
   strategy:
     type: Recreate
@@ -31,22 +31,9 @@ spec:
             allowPrivilegeEscalation: false
             capabilities:
               drop: ["ALL"]
-          env:
-            - name: FRIGATE_E1_ZOOM_03_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: frigate-secrets
-                  key: FRIGATE_E1_ZOOM_03_HOST
-            - name: FRIGATE_E1_ZOOM_03_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: frigate-secrets
-                  key: FRIGATE_E1_ZOOM_03_USERNAME
-            - name: FRIGATE_E1_ZOOM_03_ONVIF_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: frigate-secrets
-                  key: FRIGATE_E1_ZOOM_03_ONVIF_PASSWORD
+          envFrom:
+            - secretRef:
+                name: reostream-secrets
           ports:
             - name: rtsp
               containerPort: 8561

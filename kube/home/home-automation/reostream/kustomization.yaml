@@ -9,6 +9,9 @@ resources:
   - service.yaml
   - networkpolicy.yaml
 
+generators:
+  - ksops.yaml
+
 configMapGenerator:
   - name: reostream-config
     files:
