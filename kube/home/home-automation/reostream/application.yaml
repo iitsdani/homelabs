@@ -118,6 +118,11 @@ spec:
                   readiness: *probe
 
         persistence:
+          app-state:
+            type: persistentVolumeClaim
+            existingClaim: reostream-data
+            globalMounts:
+              - path: /etc/reostream
           ptz-cache:
             type: emptyDir
             globalMounts:
