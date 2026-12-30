@@ -92,11 +92,10 @@ go2rtc:
       - "ffmpeg:http://{FRIGATE_E1_ZOOM_02_HOST}/flv?port=1935&app=bcs&stream=channel0_sub.bcs&user={FRIGATE_E1_ZOOM_02_RTSP_USERNAME}&password={FRIGATE_E1_ZOOM_02_RTSP_PASSWORD}#video=copy#audio=copy"
       - "ffmpeg:e1-zoom-02-sub#audio=opus"
     e1-zoom-03:
-      - "rtsp://{FRIGATE_E1_ZOOM_03_USERNAME}:{FRIGATE_E1_ZOOM_03_RTSP_PASSWORD}@{FRIGATE_E1_ZOOM_03_HOST}:554/h264Preview_01_main"
-      - "ffmpeg:e1-zoom-03#audio=opus"
+      - "rtsp://reostream.home-automation.svc.cluster.local:8561/e1-zoom-03#backchannel=0"
     e1-zoom-03-sub:
-      - "rtsp://{FRIGATE_E1_ZOOM_03_USERNAME}:{FRIGATE_E1_ZOOM_03_RTSP_PASSWORD}@{FRIGATE_E1_ZOOM_03_HOST}:554/h264Preview_01_sub"
-      - "ffmpeg:e1-zoom-03-sub#audio=opus"
+      - "rtsp://reostream.home-automation.svc.cluster.local:8561/e1-zoom-03_sub"
+      - "rtsp://reostream.home-automation.svc.cluster.local:8561/e1-zoom-03_opus"
 
 cameras:
   e1-zoom-01:
