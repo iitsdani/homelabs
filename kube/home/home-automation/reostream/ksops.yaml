@@ -9,3 +9,4 @@ metadata:
         path: ksops
 files:
   - ./reostream-secrets.enc.yaml
+  - ./reostream-oidc.enc.yaml

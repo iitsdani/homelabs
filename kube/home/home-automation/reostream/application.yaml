@@ -36,6 +36,25 @@ spec:
                 primary: true
               onvif:
                 port: 8563
+              http:
+                port: 8562
+
+        route:
+          internal-gw:
+            forceRename: reostream
+            enabled: true
+            kind: HTTPRoute
+            hostnames: [reostream.home.cianfr.one]
+            parentRefs:
+              - name: internal-gw
+                namespace: networking
+                sectionName: https
+            rules:
+              - matches:
+                  - path: { type: PathPrefix, value: / }
+                backendRefs:
+                  - identifier: main
+                    port: http
 
         networkpolicies:
           main:
@@ -54,6 +73,17 @@ spec:
                       port: 8561
                     - protocol: TCP
                       port: 8563
+                - from:
+                    - namespaceSelector:
+                        matchLabels:
+                          kubernetes.io/metadata.name: networking
+                      podSelector:
+                        matchLabels:
+                          gateway.envoyproxy.io/owning-gateway-name: internal-gw
+                          gateway.envoyproxy.io/owning-gateway-namespace: networking
+                  ports:
+                    - protocol: TCP
+                      port: 8562
 
         controllers:
           main:

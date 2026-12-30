@@ -1,0 +1,48 @@
+---
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: reostream
+  namespace: home-automation
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  instanceSelector:
+    matchLabels:
+      pocketid.internal/instance: pocket-id
+  name: Reostream
+  clientID: reostream
+  isPublic: false
+  pkceEnabled: true
+  accessTokenDurationMinutes: 60
+  callbackUrls:
+    - https://reostream.home.cianfr.one/oauth2/callback
+  logoutCallbackUrls:
+    - https://reostream.home.cianfr.one/
+  allowedUserGroups:
+    - name: home-admin
+  clientSecretRef:
+    name: reostream-oidc
+    key: client-secret
+  secret:
+    enabled: false
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: reostream
+  namespace: home-automation
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  targetRefs:
+    - { group: gateway.networking.k8s.io, kind: HTTPRoute, name: reostream }
+  oidc:
+    provider:
+      issuer: https://id.cianfr.one
+    clientID: reostream
+    clientSecret:
+      name: reostream-oidc
+    scopes: [openid]
+    logoutPath: /oauth2/logout
+    refreshToken: false

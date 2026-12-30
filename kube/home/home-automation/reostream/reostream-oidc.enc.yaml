@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: reostream-oidc
+    namespace: home-automation
+type: Opaque
+stringData:
+    client-secret: ENC[AES256_GCM,data:iIArvShLeMV02LFYG1o5TCe7bgcThMuNP3OpRStavN0AqHNpxuf+X0Iy/fIH/1+KZSWuZgG/HWIi5wmKExYXaA==,iv:Pw9E0D3denGl9ne3AWhYluevV9Rnaz360BwrL0jO264=,tag:v9pPKxJLJW/LpALw25FHTA==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAxWUFtdCtyYWVTdXQrMlR6
+            T05kU1BvTDZyTTZIenJncFk3VXZIZzkyUXdNClVRQnM4Z3NmakFPckR6QTNadzNh
+            MTNEWHVibHpsbzR6elR5eXVSRTAxRWcKLS0tIGJEYnRERGJmUUlzcFRadVVGMERy
+            QitmbGp4U2VzcFJKVTJWM1haZ0o0dFkKf2hIKWlQQNgJ73JXfzELUvxthSpDXMym
+            rMjF2Gk8FSQC1NIIFkDI7LYEEFZd3hkiAd/YcDTXAE8hKDoStCnfwA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1m38eu4srfs6puqtrpcazlu5kv24fd57yda4p505k9msqjwzttujs825kzl
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-30T17:02:12Z"
+    mac: ENC[AES256_GCM,data:1pliTpdK3mMb2oaEhhp6c0rWq2vwXhZx0WDn53keDJq+myQfcBHT3oNMC+Bw6L6yc38Bd1DSadDkELjgLRILvbJilloYrDxCw+ljupkAnJQmpge5w3gNguYIjGC9axGZesdNMPiCUI+tzHmX3eU0pIUBqIhkfLPZ7qP04UbIyFo=,iv:U0OloMieSlUGFlw/Ya96XuNz50Qx0FaTEBQwqVMr7qY=,tag:S1+0HO2J/hz0+oDwd0bz4g==,type:str]
+    pgp:
+        - created_at: "2026-12-30T17:02:12Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hQIOA4TLBMScuBokEAf9HlOOdb+AUc8lplIpBsHbFXPvL+V/Pk1K5SZImCJzaztC
+            5m53KuaEC67n5r2m+hrk8qteeVbXptBBP5HyFpW9WygIh4Di8PI51kn1oN8QKjfn
+            ea0dF8LfrMzVigQ88xda5lhlF1MYj/1V2UESehtg77dobkigjk0RhKO5xJG+VpQd
+            UKpWkkdFubtT9N7zTRWMRDlxKgi39QfWYyYJC3YbtE+Qf4jIYzKWqhTAC07iEF/j
+            UXhWhc/yX/UNnl3t1JELFzry2T0GfVdhVAx8v3mpQ+fJnbAVNo6RHKyK0q+Gr6bL
+            N/oXwMkfZzdFPMo5ZNXLm/uRN2AkrKAPjswLQEBoSQf/cVe8eR06FWOiUklaWj3U
+            gNCRTEGZ7zJpfALHGqebOpH7AMWEZtavRHy0WCWEMMAPD7ZSHX+7Lt3w3MmWwHOZ
+            7TXVTxtqE23fzxxS0ObTV64mL8cw7txvlOrsdw3Dp1WZ644sugfmc/9iVyufuVgN
+            a4iIB6HTOI4eRXZ9L67edab081FxAyILEX3AXGyvqXIiKzuQYwTVg+7sbZ+4H5CZ
+            yev0eSqucDMWI9WFMkn+v0KnAhNwyKKgBgvXJsGVg3Pf4PX1OVJpZUIkhekTaZNq
+            fESMfD5fa+bk+yeBfPHgH771KaY+FzgPeqLmdfx/PNPT8o9EldNLiFyLHkyWbasI
+            u9JeAeGQXjFxgKqf/vQQIOuP5nTevnwsK/gu61bUWaRkZ5TqLiyCsjmA3Y3fYLDZ
+            beWeWexBy8b/Gj+wyOynArkCI0YUTG5Zszekd8dEAMDhDqRK3eYdXxdOpG3EYIAG
+            ig==
+            =4tEP
+            -----END PGP MESSAGE-----
+          fp: C8DAE39DAA00FF97
+    version: 3.13.3
