@@ -1,0 +1,66 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reostream
+  annotations:
+    secret.reloader.stakater.com/reload: frigate-secrets
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: reostream
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: reostream
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: reostream
+          image: ghcr.io/volttech21/reostream:0.2.22@sha256:46aa30022481b27df73a8bd05d38676a3981a31a6ab9a2cb54e97a525224cf89
+          args: ["-config", "/etc/reostream/config.toml"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          env:
+            - name: FRIGATE_E1_ZOOM_03_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: frigate-secrets
+                  key: FRIGATE_E1_ZOOM_03_HOST
+            - name: FRIGATE_E1_ZOOM_03_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: frigate-secrets
+                  key: FRIGATE_E1_ZOOM_03_USERNAME
+            - name: FRIGATE_E1_ZOOM_03_ONVIF_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: frigate-secrets
+                  key: FRIGATE_E1_ZOOM_03_ONVIF_PASSWORD
+          ports:
+            - name: rtsp
+              containerPort: 8561
+          readinessProbe:
+            tcpSocket:
+              port: rtsp
+          livenessProbe:
+            tcpSocket:
+              port: rtsp
+          volumeMounts:
+            - name: config
+              mountPath: /etc/reostream
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: reostream-config

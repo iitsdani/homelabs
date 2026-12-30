@@ -1,0 +1,12 @@
+listen = "127.0.0.1:8560"
+
+[rtsp]
+listen = "0.0.0.0:8561"
+
+[[camera]]
+name = "e1-zoom-03"
+address = "$FRIGATE_E1_ZOOM_03_HOST"
+username = "$FRIGATE_E1_ZOOM_03_USERNAME"
+password = "$FRIGATE_E1_ZOOM_03_ONVIF_PASSWORD"
+streams = ["main", "sub"]
+rtsp = ["main", "sub"]
