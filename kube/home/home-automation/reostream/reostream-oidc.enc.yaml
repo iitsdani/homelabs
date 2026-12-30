@@ -3,6 +3,8 @@ kind: Secret
 metadata:
     name: reostream-oidc
     namespace: home-automation
+    annotations:
+        argocd.argoproj.io/sync-wave: "-2"
 type: Opaque
 stringData:
     client-secret: ENC[AES256_GCM,data:iIArvShLeMV02LFYG1o5TCe7bgcThMuNP3OpRStavN0AqHNpxuf+X0Iy/fIH/1+KZSWuZgG/HWIi5wmKExYXaA==,iv:Pw9E0D3denGl9ne3AWhYluevV9Rnaz360BwrL0jO264=,tag:v9pPKxJLJW/LpALw25FHTA==,type:str]
@@ -18,8 +20,8 @@ sops:
             -----END AGE ENCRYPTED FILE-----
           recipient: age1m38eu4srfs6puqtrpcazlu5kv24fd57yda4p505k9msqjwzttujs825kzl
     encrypted_regex: ^(data|stringData)$
-    lastmodified: "2026-12-30T17:02:12Z"
-    mac: ENC[AES256_GCM,data:1pliTpdK3mMb2oaEhhp6c0rWq2vwXhZx0WDn53keDJq+myQfcBHT3oNMC+Bw6L6yc38Bd1DSadDkELjgLRILvbJilloYrDxCw+ljupkAnJQmpge5w3gNguYIjGC9axGZesdNMPiCUI+tzHmX3eU0pIUBqIhkfLPZ7qP04UbIyFo=,iv:U0OloMieSlUGFlw/Ya96XuNz50Qx0FaTEBQwqVMr7qY=,tag:S1+0HO2J/hz0+oDwd0bz4g==,type:str]
+    lastmodified: "2026-12-30T17:06:34Z"
+    mac: ENC[AES256_GCM,data:+UY6gnnKS/CpX7BTeKZZbPWKSyuOLtEdxPh8IdY5ywPVC8zfHjGIvxqwLjg4M2o7jnAfMR4yW41VGC6jJZ1pDKJjCSvA/1iI6o4IiPLumAHQ+FqYmhv8zRa/HzbMolJ34e81pr6SC52Fch2rY7bjXYQX6sjURlegGdaATUTn0qU=,iv:lpM+xjbAPAG0REXAQS101b1Q7v0CLehfG4P4Mhfug98=,tag:9ZJXI0TO4RQTZWZwwsYBxw==,type:str]
     pgp:
         - created_at: "2026-12-30T17:02:12Z"
           enc: |-
