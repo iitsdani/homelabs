@@ -7,7 +7,7 @@ password = "$REOSTREAM_PROXY_PASSWORD"
 
 [control]
 listen = "0.0.0.0:8562"
-password = "$REOSTREAM_PROXY_PASSWORD"
+allow_no_password = true
 
 [onvif]
 listen = "0.0.0.0:8563"
