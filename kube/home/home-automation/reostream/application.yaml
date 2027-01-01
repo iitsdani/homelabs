@@ -96,7 +96,7 @@ spec:
               main:
                 image:
                   repository: ghcr.io/volttech21/reostream
-                  tag: 0.2.22@sha256:46aa30022481b27df73a8bd05d38676a3981a31a6ab9a2cb54e97a525224cf89
+                  tag: 0.2.23@sha256:09137eb3a58e6d12c4d1b3b2cdc2a80830bada4cbc53707f3d7d590b3c6a0e33
                   pullPolicy: IfNotPresent
                 args:
                   - -config
